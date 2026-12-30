@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RADIO PONTO DE ENCONTRO - Feliz Ano Novo 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Lobster&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #0d0221;
+      font-family: 'Montserrat', sans-serif;
+      user-select: none;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0b021f 0%, #1a063b 42%, #2d0a59 72%, #3b1069 88%, #1d083d 100%);
+    }
+
+    #skyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: crosshair;
+    }
+
+    .skyline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 36vh;
+      min-height: 200px;
+      max-height: 340px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .left-panel {
+      position: absolute;
+      left: 1.5vw;
+      top: 12vh;
+      width: clamp(220px, 23vw, 350px);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .logo-wrap {
+      width: 100%;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 22px rgba(255, 190, 50, 0.25));
+    }
+
+    .heart-pulse {
+      transform-origin: 256px 96px;
+      animation: heartBeat 1.4s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.12); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+      70% { transform: scale(1); }
+    }
+
+    .new-year-text {
+      margin-top: 10px;
+      font-family: 'Kaushan Script', 'Lobster', cursive;
+      font-size: clamp(1.5rem, 2.6vw, 2.7rem);
+      line-height: 1.15;
+      color: #ffd85b;
+      text-shadow:
+        0 2px 0 #8a5600,
+        0 4px 10px rgba(0, 0, 0, 0.9),
+        0 0 18px rgba(255, 200, 60, 0.55);
+    }
+
+    .right-panel {
+      position: absolute;
+      right: 1.5vw;
+      top: 10vh;
+      width: clamp(200px, 20vw, 290px);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .champagne-wrap {
+      width: clamp(130px, 14vw, 200px);
+      height: auto;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.65));
+    }
+
+    .glass-left {
+      transform-origin: 78px 145px;
+      animation: clinkLeft 2.8s ease-in-out infinite;
+    }
+
+    .glass-right {
+      transform-origin: 122px 145px;
+      animation: clinkRight 2.8s ease-in-out infinite;
+    }
+
+    @keyframes clinkLeft {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @keyframes clinkRight {
+      0%, 100% { transform: rotate(6deg); }
+      50% { transform: rotate(-2deg); }
+    }
+
+    .bubble {
+      animation: rise 1.8s ease-in infinite;
+    }
+    .bubble:nth-child(2) { animation-delay: 0.4s; }
+    .bubble:nth-child(3) { animation-delay: 0.9s; }
+    .bubble:nth-child(4) { animation-delay: 1.2s; }
+
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 0.9; }
+      100% { transform: translateY(-28px); opacity: 0; }
+    }
+
+    .countdown-title {
+      margin-top: 6px;
+      margin-bottom: 10px;
+      font-family: 'Kaushan Script', cursive;
+      font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85), 0 0 12px rgba(255, 215, 100, 0.45);
+    }
+
+    .countdown {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .time-box {
+      flex: 1;
+      max-width: 58px;
+      background: rgba(12, 4, 28, 0.72);
+      border: 1.5px solid rgba(255, 209, 92, 0.65);
+      border-radius: 10px;
+      padding: 7px 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 0 10px rgba(255, 200, 70, 0.12);
+    }
+
+    .time-val {
+      display: block;
+      font-family: 'Kaushan Script', cursive;
+      font-size: clamp(1.05rem, 1.5vw, 1.45rem);
+      line-height: 1.05;
+      color: #ffd85b;
+      text-shadow: 0 0 8px rgba(255, 210, 80, 0.45);
+    }
+
+    .time-lbl {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #f3e8ff;
+      text-transform: lowercase;
+    }
+
+    .happy-msg {
+      display: none;
+      margin-top: 8px;
+      font-family: 'Kaushan Script', cursive;
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      color: #ffd85b;
+      text-shadow: 0 0 14px rgba(255, 210, 80, 0.85);
+    }
+
+    @media (max-width: 768px) {
+      .left-panel {
+        left: 10px;
+        top: 12px;
+        width: 44vw;
+      }
+      .right-panel {
+        right: 10px;
+        top: 12px;
+        width: 44vw;
+      }
+      .time-box {
+        padding: 4px 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <canvas id="skyCanvas"></canvas>
+
+    <div class="left-panel">
+      <div class="logo-wrap">
+        <svg viewBox="0 0 320 175" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff4b8" />
+              <stop offset="45%" stop-color="#ffcc33" />
+              <stop offset="100%" stop-color="#b87300" />
+            </linearGradient>
+            <linearGradient id="silverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="50%" stop-color="#dbeafe" />
+              <stop offset="100%" stop-color="#7c96b8" />
+            </linearGradient>
+            <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ff6b6b" />
+              <stop offset="48%" stop-color="#e11d2e" />
+              <stop offset="100%" stop-color="#7a0010" />
+            </linearGradient>
+            <radialGradient id="speakerCone" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#111" />
+              <stop offset="35%" stop-color="#444" />
+              <stop offset="68%" stop-color="#181818" />
+              <stop offset="100%" stop-color="#050505" />
+            </radialGradient>
+          </defs>
+
+          <g transform="translate(46, 52) rotate(-14)">
+            <circle cx="0" cy="0" r="30" fill="#1a1a1a" stroke="url(#goldGrad)" stroke-width="3.5" />
+            <circle cx="0" cy="0" r="24" fill="url(#speakerCone)" stroke="#ff3b30" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="10" fill="#2b2b2b" stroke="#ffd85b" stroke-width="1.2" />
+            <circle cx="-3" cy="-3" r="3" fill="#ffffff" opacity="0.55" />
+          </g>
+
+          <g transform="translate(274, 52) rotate(14)">
+            <circle cx="0" cy="0" r="30" fill="#1a1a1a" stroke="url(#goldGrad)" stroke-width="3.5" />
+            <circle cx="0" cy="0" r="24" fill="url(#speakerCone)" stroke="#ff3b30" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="10" fill="#2b2b2b" stroke="#ffd85b" stroke-width="1.2" />
+            <circle cx="-3" cy="-3" r="3" fill="#ffffff" opacity="0.55" />
+          </g>
+
+          <path d="M58 148 Q160 128 262 148" fill="none" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round" />
+
+          <text x="160" y="64" text-anchor="middle"
+                font-family="Lobster, Kaushan Script, cursive"
+                font-size="44"
+                fill="url(#goldGrad)"
+                stroke="#3a0d00"
+                stroke-width="3"
+                paint-order="stroke fill">Radio</text>
+
+          <text x="150" y="99" text-anchor="middle"
+                font-family="Lobster, Kaushan Script, cursive"
+                font-size="33"
+                fill="url(#silverGrad)"
+                stroke="#0f172a"
+                stroke-width="3"
+                paint-order="stroke fill">Ponto de</text>
+
+          <g class="heart-pulse">
+            <path d="M256 108 C256 108 232 93 232 77 C232 67 240 61 248 61 C252 61 255 63 256 66 C257 63 260 61 264 61 C272 61 280 67 280 77 C280 93 256 108 256 108 Z"
+                  fill="url(#redGrad)" stroke="url(#goldGrad)" stroke-width="2.2" />
+            <ellipse cx="244" cy="73" rx="4.5" ry="2.5" transform="rotate(-30 244 73)" fill="#ffffff" opacity="0.7" />
+          </g>
+
+          <text x="160" y="138" text-anchor="middle"
+                font-family="Lobster, Kaushan Script, cursive"
+                font-size="46"
+                fill="url(#redGrad)"
+                stroke="#2b0005"
+                stroke-width="3.5"
+                paint-order="stroke fill">Encontro</text>
+        </svg>
+      </div>
+      <div class="new-year-text">Feliz Ano Novo<br />2027</div>
+    </div>
+
+    <div class="right-panel">
+      <div class="champagne-wrap">
+        <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg" width="100%">
+          <defs>
+            <linearGradient id="champagne" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff9d6" />
+              <stop offset="30%" stop-color="#ffe169" />
+              <stop offset="100%" stop-color="#f4a21f" />
+            </linearGradient>
+            <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.65)" />
+              <stop offset="35%" stop-color="rgba(255,255,255,0.08)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0.45)" />
+            </linearGradient>
+          </defs>
+
+          <g class="glass-left">
+            <path d="M58 24 L92 24 L85 88 C83 98 67 98 65 88 Z" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.75)" stroke-width="2" />
+            <path d="M61 42 L89 42 L84 86 C82 94 68 94 66 86 Z" fill="url(#champagne)" />
+            <path d="M58 24 L92 24 L85 88 C83 98 67 98 65 88 Z" fill="url(#glassShine)" />
+            <line x1="75" y1="96" x2="75" y2="152" stroke="rgba(255,255,255,0.8)" stroke-width="3" />
+            <ellipse cx="75" cy="154" rx="20" ry="5" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" />
+            <circle class="bubble" cx="69" cy="78" r="2" fill="#fff" />
+            <circle class="bubble" cx="76" cy="82" r="1.5" fill="#fff" />
+            <circle class="bubble" cx="81" cy="75" r="2.2" fill="#fff" />
+            <circle class="bubble" cx="72" cy="70" r="1.4" fill="#fff" />
+          </g>
+
+          <g class="glass-right">
+            <path d="M108 24 L142 24 L135 88 C133 98 117 98 115 88 Z" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.75)" stroke-width="2" />
+            <path d="M111 42 L139 42 L134 86 C132 94 118 94 116 86 Z" fill="url(#champagne)" />
+            <path d="M108 24 L142 24 L135 88 C133 98 117 98 115 88 Z" fill="url(#glassShine)" />
+            <line x1="125" y1="96" x2="125" y2="152" stroke="rgba(255,255,255,0.8)" stroke-width="3" />
+            <ellipse cx="125" cy="154" rx="20" ry="5" fill="rgba(255,255,255,0.35)" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" />
+            <circle class="bubble" cx="119" cy="80" r="2" fill="#fff" />
+            <circle class="bubble" cx="126" cy="74" r="1.6" fill="#fff" />
+            <circle class="bubble" cx="131" cy="82" r="2" fill="#fff" />
+            <circle class="bubble" cx="122" cy="72" r="1.4" fill="#fff" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="countdown-title" id="cdTitle">Faltam para 2027</div>
+      <div class="countdown" id="cdBoxes">
+        <div class="time-box">
+          <span class="time-val" id="days">0</span>
+          <span class="time-lbl">dias</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="hours">00</span>
+          <span class="time-lbl">horas</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="minutes">00</span>
+          <span class="time-lbl">min</span>
+        </div>
+        <div class="time-box">
+          <span class="time-val" id="seconds">00</span>
+          <span class="time-lbl">seg</span>
+        </div>
+      </div>
+      <div class="happy-msg" id="happyMsg">Feliz 2027!</div>
+    </div>
+
+    <svg class="skyline" viewBox="0 0 1440 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g id="distantLights"></g>
+
+      <g id="bridge">
+        <rect x="570" y="205" width="870" height="8" fill="#c7322c" />
+        <rect x="570" y="213" width="870" height="3" fill="#8f1e1a" />
+        <polygon points="828,248 836,42 846,42 854,248" fill="#d9382e" />
+        <rect x="831" y="90" width="20" height="6" fill="#a8241e" />
+        <rect x="830" y="140" width="22" height="6" fill="#a8241e" />
+        <rect x="829" y="185" width="24" height="6" fill="#a8241e" />
+        <polygon points="1188,248 1196,42 1206,42 1214,248" fill="#d9382e" />
+        <rect x="1191" y="90" width="20" height="6" fill="#a8241e" />
+        <rect x="1190" y="140" width="22" height="6" fill="#a8241e" />
+        <rect x="1189" y="185" width="24" height="6" fill="#a8241e" />
+        <path d="M570,205 Q710,165 841,44" fill="none" stroke="#e84c3d" stroke-width="4" />
+        <path d="M841,44 Q1021,265 1201,44" fill="none" stroke="#e84c3d" stroke-width="4.5" />
+        <path d="M1201,44 Q1330,155 1440,185" fill="none" stroke="#e84c3d" stroke-width="4" />
+        <g id="bridgeLights"></g>
+      </g>
+
+      <g id="castleHill">
+        <rect x="140" y="88" width="44" height="36" fill="#5e3aa1" />
+        <rect x="200" y="78" width="52" height="46" fill="#6b44b5" />
+        <rect x="266" y="86" width="42" height="38" fill="#5e3aa1" />
+        <path d="M138,88 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h6" fill="#5e3aa1" />
+        <path d="M198,78 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h10" fill="#6b44b5" />
+        <path d="M264,86 h8 v-6 h6 v6 h8 v-6 h6 v6 h8 v-6 h6 v6 h6" fill="#5e3aa1" />
+        <path d="M0,250 L0,210 L35,195 L70,175 L108,145 L145,120 L205,112 L270,118 L340,138 L420,165 L510,192 L600,220 L665,250 Z" fill="#17062e" />
+        <g id="hillBuildings"></g>
+      </g>
+
+      <rect x="0" y="248" width="1440" height="52" fill="#230b47" />
+      <g id="waterReflections"></g>
+    </svg>
+  </div>
+
+  <script>
+    const targetDate = new Date('2027-01-01T00:00:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cdBoxes').style.display = 'none';
+        document.getElementById('cdTitle').style.display = 'none';
+        document.getElementById('happyMsg').style.display = 'block';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(days);
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+
+    function addEl(parent, tag, attrs) {
+      const el = document.createElementNS(svgNS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      parent.appendChild(el);
+    }
+
+    const distantLights = document.getElementById('distantLights');
+    for (let i = 0; i < 65; i++) {
+      addEl(distantLights, 'rect', {
+        x: 680 + Math.random() * 750,
+        y: 236 + Math.random() * 10,
+        width: 2 + Math.random() * 3,
+        height: 2 + Math.random() * 3,
+        fill: Math.random() > 0.35 ? '#ffd85b' : '#ffffff',
+        opacity: (0.4 + Math.random() * 0.55).toFixed(2)
+      });
+    }
+
+    const hillBuildings = document.getElementById('hillBuildings');
+    for (let i = 0; i < 85; i++) {
+      const x = 10 + Math.random() * 590;
+      const dist = Math.abs(x - 220);
+      const minY = 122 + dist * 0.31;
+      const y = minY + Math.random() * (242 - minY);
+      if (y > 240) continue;
+      addEl(hillBuildings, 'rect', {
+        x: x.toFixed(1),
+        y: y.toFixed(1),
+        width: 3.5,
+        height: 5,
+        fill: Math.random() > 0.25 ? '#ffdf75' : '#ffb84d',
+        opacity: (0.5 + Math.random() * 0.5).toFixed(2)
+      });
+    }
+
+    const bridgeLights = document.getElementById('bridgeLights');
+    for (let t = 0; t <= 1; t += 0.05) {
+      const lx = (1 - t) * (1 - t) * 570 + 2 * (1 - t) * t * 710 + t * t * 841;
+      const ly = (1 - t) * (1 - t) * 205 + 2 * (1 - t) * t * 165 + t * t * 44;
+      addEl(bridgeLights, 'circle', { cx: lx, cy: ly, r: 2, fill: '#ffe799' });
+
+      const cx = (1 - t) * (1 - t) * 841 + 2 * (1 - t) * t * 1021 + t * t * 1201;
+      const cy = (1 - t) * (1 - t) * 44 + 2 * (1 - t) * t * 265 + t * t * 44;
+      addEl(bridgeLights, 'circle', { cx: cx, cy: cy, r: 2.1, fill: '#ffe799' });
+
+      const rx = (1 - t) * (1 - t) * 1201 + 2 * (1 - t) * t * 1330 + t * t * 1440;
+      const ry = (1 - t) * (1 - t) * 44 + 2 * (1 - t) * t * 155 + t * t * 185;
+      addEl(bridgeLights, 'circle', { cx: rx, cy: ry, r: 2, fill: '#ffe799' });
+    }
+
+    const waterReflections = document.getElementById('waterReflections');
+    for (let i = 0; i < 95; i++) {
+      const col = Math.random();
+      let fill = '#6c3fb5';
+      if (col > 0.7) fill = '#d9534f';
+      else if (col > 0.48) fill = '#ffd85b';
+      addEl(waterReflections, 'rect', {
+        x: Math.random() * 1440,
+        y: 252 + Math.random() * 44,
+        width: 14 + Math.random() * 34,
+        height: 2,
+        fill,
+        opacity: (0.22 + Math.random() * 0.45).toFixed(2)
+      });
+    }
+
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const stars = Array.from({ length: 140 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.78,
+      r: 0.6 + Math.random() * 1.5,
+      a: Math.random(),
+      speed: 0.008 + Math.random() * 0.018
+    }));
+
+    const bokeh = Array.from({ length: 24 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.8,
+      r: 3 + Math.random() * 7,
+      vy: 0.00008 + Math.random() * 0.00018,
+      a: 0.12 + Math.random() * 0.25
+    }));
+
+    const palette = [
+      '#ffd85b', '#ff595e', '#4cc9f0', '#72efdd',
+      '#f72585', '#ff9f1c', '#ffffff', '#b5179e', '#80ed99'
+    ];
+
+    const rockets = [];
+    const particles = [];
+
+    function launchRocket(targetX, targetY) {
+      const startX = targetX !== undefined ? targetX : W * (0.08 + Math.random() * 0.84);
+      const tx = startX;
+      const ty = targetY !== undefined ? targetY : H * (0.1 + Math.random() * 0.42);
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      rockets.push({
+        x: startX,
+        y: H * 0.86,
+        tx,
+        ty,
+        vy: -(5.5 + Math.random() * 3),
+        color,
+        trail: []
+      });
+    }
+
+    function explode(x, y, baseColor) {
+      const count = 48 + Math.floor(Math.random() * 36);
+      const altColor = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+        const speed = 1.6 + Math.random() * 4.4;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.01 + Math.random() * 0.014,
+          color: i % 3 === 0 ? altColor : baseColor,
+          size: 1.8 + Math.random() * 2.2,
+          trail: []
+        });
+      }
+    }
+
+    let launchTimer = 0;
+    function scheduleFireworks() {
+      const burst = Math.random() > 0.55 ? 2 : 1;
+      for (let i = 0; i < burst; i++) {
+        setTimeout(() => launchRocket(), i * 240);
+      }
+    }
+
+    canvas.addEventListener('click', (e) => {
+      launchRocket(e.clientX, e.clientY);
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (const s of stars) {
+        s.a += s.speed;
+        const alpha = 0.25 + Math.abs(Math.sin(s.a)) * 0.75;
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const b of bokeh) {
+        b.y -= b.vy;
+        if (b.y < -0.05) {
+          b.y = 0.85;
+          b.x = Math.random();
+        }
+        ctx.strokeStyle = `rgba(255, 214, 102, ${b.a})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(b.x * W, b.y * H, b.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      launchTimer++;
+      if (launchTimer > 38) {
+        launchTimer = 0;
+        scheduleFireworks();
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 8) r.trail.shift();
+        r.y += r.vy;
+
+        for (let t = 0; t < r.trail.length; t++) {
+          const p = r.trail[t];
+          ctx.fillStyle = `rgba(255, 230, 150, ${(t / r.trail.length) * 0.65})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (r.y <= r.ty) {
+          explode(r.x, r.y, r.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 5) p.trail.shift();
+
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        p.vy += 0.045;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size;
+        ctx.beginPath();
+        if (p.trail.length > 0) {
+          ctx.moveTo(p.trail[0].x, p.trail[0].y);
+          ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    setTimeout(() => {
+      explode(W * 0.16, H * 0.24, '#ffd85b');
+      explode(W * 0.84, H * 0.22, '#4cc9f0');
+      explode(W * 0.5, H * 0.16, '#f72585');
+    }, 300);
+
+    animate();
+  </script>
+</body>
+</html>
